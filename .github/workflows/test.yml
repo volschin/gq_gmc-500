@@ -7,6 +7,21 @@ on:
     branches: [main]
 
 jobs:
+  hass-breakage-radar:
+    name: Home Assistant Breakage Radar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Booyaka101/hass-breakage-radar@0fd43cd26c0981117844b616c703cebdb44a2368 # v1.22.0
+        with:
+          fail-on: target
+          target-version: "2027.5"
+          require-complete: "true"
+
   test:
     runs-on: ubuntu-latest
     strategy:
